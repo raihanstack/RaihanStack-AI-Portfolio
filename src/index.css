@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Outfit", sans-serif;
+  
+  --color-brand-bg: #0B0F19;
+  --color-brand-accent: #00FFA3;
+  --color-brand-secondary: #00C8FF;
+  --color-brand-text: #E6EDF3;
+  --color-brand-muted: #9DA7B3;
+  --color-brand-card: rgba(17, 25, 40, 0.75);
+  --color-brand-border: rgba(255, 255, 255, 0.08);
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-brand-text font-sans selection:bg-brand-accent/30 selection:text-brand-accent overflow-x-hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-white font-display font-extrabold tracking-tight;
+  }
+}
+
+@utility glass-panel {
+  @apply bg-brand-card backdrop-blur-xl border border-brand-border;
+}
+
+@utility enterprise-card {
+  @apply glass-panel rounded-3xl transition-all duration-500 hover:border-brand-accent/30 hover:bg-white/[0.02];
+}
+
+@utility glow-accent {
+  box-shadow: 0 0 40px rgba(0, 255, 163, 0.1);
+}
+
+@utility mesh-gradient {
+  background: radial-gradient(at 0% 0%, rgba(0, 255, 163, 0.05) 0px, transparent 50%),
+              radial-gradient(at 100% 100%, rgba(0, 200, 255, 0.05) 0px, transparent 50%);
+}
+
+@utility noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.02;
+  pointer-events: none;
+}
+
+@utility moving-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(circle at center, black, transparent 80%);
+}
+
+@utility animate-grid {
+  animation: grid-move 20s linear infinite;
+}
+
+@utility section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+
+@utility text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-white/50;
+}
+
+@utility nav-underline {
+  @apply absolute -bottom-1 left-0 w-0 h-[1px] bg-brand-accent transition-all duration-300;
+}
+
+@keyframes grid-move {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(60px); }
+}
+
